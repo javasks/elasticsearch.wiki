@@ -27,14 +27,14 @@ Tokenize text into words:
 
 Words-Frequency-Documents
 -------------------------------------
-Winter -1 - Stark
-is -2- Stark, Baratheon 
-coming- 1- Stark
-ours -1- Baratheon 
-the-1- Baratheon 
-fury -1- Baratheon 
-Growing -1- Tyrell 
-Strong -1- Tyrell 
+* Winter -1 - Stark
+* is -2- Stark, Baratheon 
+* coming- 1- Stark
+* ours -1- Baratheon 
+* the-1- Baratheon 
+* fury -1- Baratheon 
+* Growing -1- Tyrell 
+* Strong -1- Tyrell 
 
 Inverted index contains the source document in which those words were found. Every word here inverted index is mapped to one or more source document.Every word with frequency will called as dictionary. Dictionary will be sorted so lookup would be easy. Sometimes we call posting list to inverted index. We can also combine words with Boolean operations.Lets say we are searching 
 "coming" or "Strong" -> We will have 2 result Stark and Tyrell.
