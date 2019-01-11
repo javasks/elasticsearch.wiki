@@ -1,3 +1,9 @@
+Elastic search -> Open source, search and analytics engine, written in java built on Apache Lucene. 
+
+Distributed : Scale to thousands of node.
+High Availability: Multiple copies of data 
+Restful API:  CRUD monitoring and other
+
 # Most Relevant Document for search terms:
 
  ###  Step 1:
