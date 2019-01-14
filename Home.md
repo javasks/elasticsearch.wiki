@@ -12,11 +12,12 @@ Type    –    Table
 Document    –    Row
 Field    –    Column 
 Mapping - Schema 
-$ curl -XPUT localhost:9200/indexName/typeName/idNumber -create index with type and id
-$ curl localhost:9200/documents/_mapping   -get mapping for index
-$ curl -XGET "http://localhost:9200/indexName/typeName/idNumber" -get data for the given idNumber
-$ curl -XGET "http://localhost:9200/indexName/typeName/_search?q=_id:idNumber" -search indexed deta
-$ curl -XGET "http://localhost:9200/_cluster/health"  - Information about cluster health
+
+`$ curl -XPUT localhost:9200/indexName/typeName/idNumber -create index with type and id`
+`$ curl localhost:9200/documents/_mapping   -get mapping for index`
+`$ curl -XGET "http://localhost:9200/indexName/typeName/idNumber" -get data for the given idNumber`
+`$ curl -XGET "http://localhost:9200/indexName/typeName/_search?q=_id:idNumber" -search indexed deta`
+`$ curl -XGET "http://localhost:9200/_cluster/health"  - Information about cluster health`
 
 Distributed : Scale to thousands of node.
 High Availability: Multiple copies of data 
@@ -70,7 +71,8 @@ In this case we can reverse all words that are present in our inverted index and
 Use case: Real Time Data Ingestion via Kafka,Logstash and Search using Elasticsearch:
 1. Apache Monitor - Java service which will keep on watching our source directory for input data.
 2. Kafka -  Producer read data and publish the same so then it will get consumed by consumer.
-3.Logstash - ELK stack which use to perform filter/transformation on source data.
-4.Elasticsearch - Final destination which will store data in form of inventory index.
-5.Kibana - Visualization tools to search any data.
+3. Logstash - ELK stack which use to perform filter/transformation on source data.
+4. Elasticsearch - Final destination which will store data in form of inventory index.
+5. Kibana - Visualization tools to search any data.
+
 With the help of 1-4 components mentioned above, we can achieve real time data ingestion into elasticsearch and with the help of 5 component we can search the data which we have indexed.
