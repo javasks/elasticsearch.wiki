@@ -1,5 +1,23 @@
 Elastic search -> Open source, search and analytics engine, written in java built on Apache Lucene. 
 
+* A real-time search and analytics engine- JSON-oriented, Apache Lucene-based
+* Automatic Schema Detection- With full control of the schema when needed
+* Distributed -Scales Up+Out, Highly Available
+* Multi-tenancy- Dynamically create/delete indices
+* API centric - Most functionality is exposed through an API
+
+Please fins below comparison of elastic to database: 
+Index    –    Database
+Type    –    Table
+Document    –    Row
+Field    –    Column 
+Mapping - Schema 
+$ curl -XPUT localhost:9200/indexName/typeName/idNumber -create index with type and id
+$ curl localhost:9200/documents/_mapping   -get mapping for index
+$ curl -XGET "http://localhost:9200/indexName/typeName/idNumber" -get data for the given idNumber
+$ curl -XGET "http://localhost:9200/indexName/typeName/_search?q=_id:idNumber" -search indexed deta
+$ curl -XGET "http://localhost:9200/_cluster/health"  - Information about cluster health
+
 Distributed : Scale to thousands of node.
 High Availability: Multiple copies of data 
 Restful API:  CRUD monitoring and other
@@ -48,3 +66,11 @@ Inverted index contains the source document in which those words were found. Eve
 Find all words ending with "ong" -> 
 Strong -gnorts.
 In this case we can reverse all words that are present in our inverted index and map them to the same posting or the same source document. Strong would be map with gnorts which is the word strong with character reverse. Than a lookup with all words ending with "ong" will simply be search for all words starting with "ong"
+
+Use case: Real Time Data Ingestion via Kafka,Logstash and Search using Elasticsearch:
+1. Apache Monitor - Java service which will keep on watching our source directory for input data.
+2. Kafka -  Producer read data and publish the same so then it will get consumed by consumer.
+3.Logstash - ELK stack which use to perform filter/transformation on source data.
+4.Elasticsearch - Final destination which will store data in form of inventory index.
+5.Kibana - Visualization tools to search any data.
+With the help of 1-4 components mentioned above, we can achieve real time data ingestion into elasticsearch and with the help of 5 component we can search the data which we have indexed.
